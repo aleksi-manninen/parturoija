@@ -1,0 +1,18 @@
+Interview: Service Design Workshop Debrief
+Date: January 15, 2025
+
+Interviewer: Thanks for joining, Sophie. Can you tell me about the workshop?
+
+Sophie Anderson: Sure. I'm Sophie Anderson, lead designer at Northwind Corp. We ran a workshop in Helsinki last Tuesday with our partner Aalto University.
+
+Interviewer: Who else was involved?
+
+Sophie Anderson: James Chen from our Tokyo office joined remotely. His email is james.chen@northwind.com and he's reachable at +1 555 234 5678. Maria Garcia from the Helsinki team was there too.
+
+Interviewer: What were the main outcomes?
+
+Sophie Anderson: We identified three key pain points. The project, codenamed "Project Phoenix", has a budget of about 200,000 euros. We'll present findings to the board on February 10, 2025.
+
+Interviewer: Where can we follow up?
+
+Sophie Anderson: Check our shared doc at https://docs.northwind.com/phoenix/results and contact Maria at maria.garcia@northwind.com for details.

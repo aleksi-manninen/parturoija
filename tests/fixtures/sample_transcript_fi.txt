@@ -1,0 +1,22 @@
+Haastattelu: Palvelumuotoiluprojekti
+Päivämäärä: 15. tammikuuta 2025
+
+Haastattelija: Kiitos kun tulit paikalle, Matti. Voisitko kertoa vähän taustastasi?
+
+Matti Virtanen: Joo, totta kai. Olen Matti Virtanen, toimin palvelumuotoilijana Acme Oy:ssä. Olen ollut täällä nyt kolme vuotta. Sitä ennen olin Reaktorilla.
+
+Haastattelija: Miten kuvailisit nykyistä prosessianne?
+
+Matti Virtanen: Me tehdään paljon yhteistyötä Helsingin kaupungin kanssa. Anna Korhonen sieltä on meidän pääyhteyshenkilö. Hänen sähköpostinsa on anna.korhonen@helsinki.fi ja puhelinnumero 040 123 4567.
+
+Haastattelija: Entä miten tietoturva-asiat on hoidettu?
+
+Matti Virtanen: No, meillä on ollut pari ongelmaa. Esimerkiksi viime kesänä, 15.6.2024, huomattiin että erään asiakkaan henkilötunnus 131052-308T oli päätynyt jaettuun dokumenttiin. Se oli iso juttu meille.
+
+Haastattelija: Miten se ratkaistiin?
+
+Matti Virtanen: Pekka Nieminen IT-osastolta hoiti sen. Hän otti yhteyttä Tietosuojavaltuutetun toimistoon. Pekka on tavoitettavissa numerosta +358 50 987 6543 tai pekka.nieminen@acme.fi.
+
+Haastattelija: Seuraava tapaaminen on siis 3. helmikuuta 2025?
+
+Matti Virtanen: Kyllä, Tampereen toimistolla. Projektin nimi on Aurora ja budjetti on noin 150 000 euroa.
