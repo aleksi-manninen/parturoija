@@ -1,0 +1,30 @@
+# Anonymisointi — default configuration
+
+# Language for NER processing (fi or en)
+language: fi
+
+# Minimum confidence threshold for entity detection
+# Lower = more detections (fewer missed entities, more false positives)
+# Higher = fewer detections (more missed entities, fewer false positives)
+threshold: 0.4
+
+# Entity types to detect
+entities:
+  - PERSON
+  - ORG
+  - GPE
+  - LOC
+  - EMAIL_ADDRESS
+  - PHONE_NUMBER
+  - FI_SSN
+  - FI_PHONE
+  - FI_DATE
+  - URL
+  - DATE_TIME
+  - CUSTOM
+
+# Path to custom deny list (one term per line)
+# deny_list_path: /path/to/deny_list.txt
+
+# Placeholder format
+placeholder_format: "[{entity_type}-{index}]"

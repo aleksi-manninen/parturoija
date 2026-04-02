@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.egg-info/
+*.pyc
+.pytest_cache/
+dist/
+build/
+*.json
+!config/default.yaml
+!package.json

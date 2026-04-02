@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "anonymisointi"
+version = "0.1.0"
+description = "Local transcript anonymization tool for service designers"
+requires-python = ">=3.10"
+dependencies = [
+    "presidio-analyzer>=2.2",
+    "presidio-anonymizer>=2.2",
+    "spacy>=3.5",
+    "click>=8.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+web = ["gradio>=4.0"]
+dev = ["pytest>=7.0", "pytest-cov", "ruff"]
+all = ["anonymisointi[web,dev]"]
+
+[project.scripts]
+anonymize = "anonymisointi.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/anonymisointi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py39"
