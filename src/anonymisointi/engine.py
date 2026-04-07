@@ -14,6 +14,16 @@ from anonymisointi.recognizers import (
 )
 
 
+def _best_available_model(*candidates: str) -> str:
+    """Return the first spaCy model that is installed."""
+    import spacy.util
+
+    for name in candidates:
+        if spacy.util.is_package(name):
+            return name
+    return candidates[-1]
+
+
 def create_analyzer(
     languages: list[str] | None = None,
     deny_list_path: str | None = None,
@@ -34,7 +44,9 @@ def create_analyzer(
 
     models = []
     if "fi" in languages:
-        models.append({"lang_code": "fi", "model_name": "fi_core_news_sm"})
+        # Use large model if available, fall back to small
+        fi_model = _best_available_model("fi_core_news_lg", "fi_core_news_sm")
+        models.append({"lang_code": "fi", "model_name": fi_model})
     if "en" in languages:
         models.append({"lang_code": "en", "model_name": "en_core_web_sm"})
 

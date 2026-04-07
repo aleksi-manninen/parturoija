@@ -135,7 +135,15 @@ def _replace_entities(
     chars = list(text)
     for result in sorted_results:
         surface_form = text[result.start : result.end]
-        placeholder = mapping.get_placeholder(result.entity_type, surface_form)
+        # Use base form from deny list recognizer if available,
+        # so inflected forms (Aleksin, Aleksille) share one placeholder
+        base_form = None
+        metadata = getattr(result, "recognition_metadata", None)
+        if metadata:
+            base_form = metadata.get("base_form")
+        placeholder = mapping.get_placeholder(
+            result.entity_type, base_form or surface_form
+        )
         chars[result.start : result.end] = list(placeholder)
 
     return "".join(chars)
