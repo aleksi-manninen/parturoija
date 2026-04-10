@@ -1,0 +1,62 @@
+name: Build macOS App
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - runner: macos-14    # Apple Silicon (arm64)
+            arch: arm64
+          - runner: macos-13    # Intel (x86_64)
+            arch: x86_64
+
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build standalone app
+        run: bash scripts/build_mac.sh
+
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Anonymisointi-${{ matrix.arch }}
+          path: dist/Anonymisointi-${{ matrix.arch }}.dmg
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            Anonymisointi-arm64/Anonymisointi-arm64.dmg
+            Anonymisointi-x86_64/Anonymisointi-x86_64.dmg
+          body: |
+            ## Anonymisointi ${{ github.ref_name }}
+
+            Download the DMG for your Mac:
+            - **Apple Silicon** (M1/M2/M3/M4): `Anonymisointi-arm64.dmg`
+            - **Intel**: `Anonymisointi-x86_64.dmg`
+
+            See [INSTALL.md](INSTALL.md) for setup instructions.
+          draft: false
+          prerelease: false

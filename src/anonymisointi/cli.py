@@ -1,4 +1,4 @@
-"""Command-line interface for the anonymization tool."""
+"""Command-line interface for the pseudonymization tool (Parturoija)."""
 
 from __future__ import annotations
 
@@ -56,10 +56,12 @@ from anonymisointi.pipeline import anonymize_file
     help="Comma-separated entity types to detect.",
 )
 @click.option(
-    "--dry-run", is_flag=True, help="Show detected entities without anonymizing."
+    "--dry-run", is_flag=True, help="Show detected entities without pseudonymizing."
 )
 @click.option("--verbose", is_flag=True, help="Show detailed detection info.")
-@click.option("--web", is_flag=True, help="Launch web UI.")
+@click.option("--web", is_flag=True, help="Launch Gradio web UI.")
+@click.option("--api", is_flag=True, help="Launch API server for React frontend.")
+@click.option("--port", type=int, default=8000, show_default=True, help="API server port.")
 @click.version_option(package_name="anonymisointi")
 def main(
     input_file: str | None,
@@ -73,21 +75,28 @@ def main(
     dry_run: bool,
     verbose: bool,
     web: bool,
+    api: bool,
+    port: int,
 ) -> None:
-    """Anonymize transcripts by replacing PII with consistent placeholders.
+    """Pseudonymize transcripts by replacing PII with consistent placeholders.
 
     Reads a text file and replaces names, organizations, locations, emails,
     phone numbers, and other identifiers with tags like [PERSON-1], [ORG-1].
+    This is pseudonymization — the original data can be restored via the mapping file.
     """
     if web:
         _launch_web()
         return
 
+    if api:
+        _launch_api(port)
+        return
+
     if input_file is None:
         click.echo(
-            "Error: Missing argument 'INPUT_FILE'. Use --web for the web interface."
+            "Error: Missing argument 'INPUT_FILE'. Use --web or --api for the web interface."
         )
-        click.echo("Usage: anonymize <input.txt> [OPTIONS]")
+        click.echo("Usage: parturoi <input.txt> [OPTIONS]")
         sys.exit(1)
 
     entities = None
@@ -112,8 +121,8 @@ def main(
         existing_mapping_path=mapping_input,
     )
 
-    click.echo(f"Anonymized: {out}")
-    click.echo(f"Mapping:    {mapping}")
+    click.echo(f"Pseudonymized: {out}")
+    click.echo(f"Mapping:       {mapping}")
 
 
 def _dry_run(
@@ -124,7 +133,7 @@ def _dry_run(
     deny_list_path: str | None,
     verbose: bool,
 ) -> None:
-    """Show detected entities without anonymizing."""
+    """Show detected entities without pseudonymizing."""
     from anonymisointi.pipeline import anonymize as run_anonymize
 
     _anonymized, mapping, results = run_anonymize(
@@ -157,6 +166,17 @@ def _dry_run(
             click.echo(
                 f"  {line_str}:  {surface!r:30s} {r.entity_type:15s} -> {placeholder}"
             )
+
+
+def _launch_api(port: int) -> None:
+    """Launch the FastAPI server."""
+    try:
+        import uvicorn
+    except ImportError:
+        click.echo("API server requires the 'api' extra: pip install anonymisointi[api]")
+        sys.exit(1)
+    click.echo(f"Starting API server on http://127.0.0.1:{port}")
+    uvicorn.run("anonymisointi.api.main:app", host="127.0.0.1", port=port, reload=True)
 
 
 def _launch_web() -> None:

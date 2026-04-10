@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-echo "=== Anonymisointi — asennus ==="
+echo "=== Parturoija — asennus ==="
 echo ""
 
 # Check for Python 3.10+
@@ -55,9 +55,9 @@ echo "=== Asennus valmis! ==="
 echo ""
 echo "Käyttö:"
 echo "  source .venv/bin/activate"
-echo "  anonymize tiedosto.txt              # CLI"
-echo "  anonymize tiedosto.txt --dry-run    # Esikatselu"
-echo "  anonymize --web                     # Selainpohjainen käyttöliittymä"
+echo "  parturoi tiedosto.txt              # CLI"
+echo "  parturoi tiedosto.txt --dry-run    # Esikatselu"
+echo "  parturoi --web                     # Selainpohjainen käyttöliittymä"
 echo ""
 echo "Tai suoraan ilman aktivointia:"
-echo "  .venv/bin/anonymize --web"
+echo "  .venv/bin/parturoi --web"
