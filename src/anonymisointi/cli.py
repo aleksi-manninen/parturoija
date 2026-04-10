@@ -96,7 +96,7 @@ def main(
         click.echo(
             "Error: Missing argument 'INPUT_FILE'. Use --web or --api for the web interface."
         )
-        click.echo("Usage: anonymize <input.txt> [OPTIONS]")
+        click.echo("Usage: parturoi <input.txt> [OPTIONS]")
         sys.exit(1)
 
     entities = None

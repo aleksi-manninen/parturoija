@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Build standalone macOS app for Anonymisointi.
+# Build standalone macOS app for Parturoija.
 #
 # Usage:
 #   bash scripts/build_mac.sh
 #
 # Produces:
-#   dist/Anonymisointi.app  — standalone macOS app
-#   dist/Anonymisointi-<arch>.dmg — distributable DMG
+#   dist/Parturoija.app  — standalone macOS app
+#   dist/Parturoija-<arch>.dmg — distributable DMG
 
 set -euo pipefail
 
@@ -15,7 +15,7 @@ PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 BUILD_VENV="$PROJECT_DIR/.build_venv"
 ARCH="$(uname -m)"  # arm64 or x86_64
 
-echo "=== Anonymisointi macOS Build ==="
+echo "=== Parturoija macOS Build ==="
 echo "Architecture: $ARCH"
 echo "Project: $PROJECT_DIR"
 echo ""
@@ -82,16 +82,16 @@ pyinstaller anonymisointi.spec \
 
 echo ""
 echo "--- Step 6: Code signing ---"
-codesign --force --deep --sign - "$PROJECT_DIR/dist/Anonymisointi.app" 2>/dev/null || \
+codesign --force --deep --sign - "$PROJECT_DIR/dist/Parturoija.app" 2>/dev/null || \
     echo "Warning: codesign failed (non-fatal on non-Apple-signed builds)"
 
 # Step 7: Create DMG
 echo "--- Step 7: Creating DMG ---"
-DMG_NAME="Anonymisointi-${ARCH}.dmg"
+DMG_NAME="Parturoija-${ARCH}.dmg"
 rm -f "$PROJECT_DIR/dist/$DMG_NAME"
 hdiutil create \
-    -volname "Anonymisointi" \
-    -srcfolder "$PROJECT_DIR/dist/Anonymisointi.app" \
+    -volname "Parturoija" \
+    -srcfolder "$PROJECT_DIR/dist/Parturoija.app" \
     -ov \
     -format UDZO \
     "$PROJECT_DIR/dist/$DMG_NAME"
@@ -103,7 +103,7 @@ rm -rf "$BUILD_VENV"
 
 echo ""
 echo "=== Build complete ==="
-echo "App:  $PROJECT_DIR/dist/Anonymisointi.app"
+echo "App:  $PROJECT_DIR/dist/Parturoija.app"
 echo "DMG:  $PROJECT_DIR/dist/$DMG_NAME"
 echo ""
-echo "To test: open $PROJECT_DIR/dist/Anonymisointi.app"
+echo "To test: open $PROJECT_DIR/dist/Parturoija.app"

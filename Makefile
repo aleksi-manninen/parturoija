@@ -20,10 +20,10 @@ test:
 	.venv/bin/python -m pytest tests/ -v
 
 web:
-	.venv/bin/anonymize --web
+	.venv/bin/parturoi --web
 
 api:
-	.venv/bin/anonymize --api
+	.venv/bin/parturoi --api
 
 frontend-install:
 	cd web && npm install

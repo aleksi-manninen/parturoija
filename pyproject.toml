@@ -22,7 +22,7 @@ dev = ["pytest>=7.0", "pytest-cov", "ruff", "pyinstaller>=6.0"]
 all = ["anonymisointi[web,api,dev]"]
 
 [project.scripts]
-anonymize = "anonymisointi.cli:main"
+parturoi = "anonymisointi.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/anonymisointi"]

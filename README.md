@@ -1,4 +1,4 @@
-# Anonymisointi
+# Parturoija
 
 Paikallinen työkalu haastattelujen ja kokousmuistioiden anonymisointiin ennen LLM-analyysiä (Claude, Cursor, Gemini).
 
@@ -14,13 +14,13 @@ Tunnistaa ja korvaa nimet, organisaatiot, paikat, sähköpostit, puhelinnumerot,
 source .venv/bin/activate
 
 # Anonymisoi tiedosto
-anonymize haastattelu.txt
+parturoi haastattelu.txt
 
 # Esikatsele tunnistukset
-anonymize haastattelu.txt --dry-run
+parturoi haastattelu.txt --dry-run
 
 # Selainpohjainen käyttöliittymä
-anonymize --web
+parturoi --web
 ```
 
 ## Asennus
@@ -48,28 +48,28 @@ python -m spacy download en_core_web_sm
 
 ```bash
 # Perusanonymisointi
-anonymize haastattelu.txt
+parturoi haastattelu.txt
 
 # Määritä tulostiedostot
-anonymize haastattelu.txt -o anon.txt --save-mapping kartta.json
+parturoi haastattelu.txt -o anon.txt --save-mapping kartta.json
 
 # Esikatsele mitä tunnistetaan
-anonymize haastattelu.txt --dry-run --verbose
+parturoi haastattelu.txt --dry-run --verbose
 
 # Käytä aiempaa kartoitusta johdonmukaisuuden vuoksi
-anonymize haastattelu2.txt --mapping kartta.json
+parturoi haastattelu2.txt --mapping kartta.json
 
 # Lisää kiellettyjen sanojen lista
-anonymize haastattelu.txt --deny-list sanat.txt
+parturoi haastattelu.txt --deny-list sanat.txt
 
 # Englanniksi
-anonymize interview.txt --lang en
+parturoi interview.txt --lang en
 ```
 
 ### Selainpohjainen käyttöliittymä
 
 ```bash
-anonymize --web
+parturoi --web
 ```
 
 Avaa selaimen osoitteeseen `http://127.0.0.1:7860`.
@@ -82,7 +82,7 @@ Luo tekstitiedosto, jossa on yksi termi per rivi:
 Aurora
 Project Phoenix
 Tarmo
-Reaktor
+Acme Oy
 ```
 
 ## Esimerkki
@@ -102,7 +102,7 @@ Hänen numeronsa on [FI_PHONE-1] ja sähköposti [EMAIL_ADDRESS-1].
 ## Työnkulku
 
 1. Nauhoita ja litteroi paikallisesti (esim. MacWhisper)
-2. Anonymisoi: `anonymize litterointi.txt`
+2. Anonymisoi: `parturoi litterointi.txt`
 3. Tarkista: lue anonymisoitu teksti nopeasti läpi
 4. Analysoi: syötä anonymisoitu teksti LLM-työkaluun
 

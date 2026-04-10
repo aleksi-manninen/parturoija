@@ -1,8 +1,8 @@
-# Anonymisointi — Käyttöohje
+# Parturoija — Käyttöohje
 
 ## Mikä tämä on?
 
-Anonymisointi on paikallinen työkalu, joka poistaa henkilötiedot haastattelujen ja kokousmuistioiden teksteistä. Tämä mahdollistaa datan turvallisen analysoinnin tekoälytyökaluilla (Claude, Cursor, Gemini) ilman, että osallistujien tiedot vuotavat ulkoisiin palveluihin.
+Parturoija on paikallinen työkalu, joka poistaa henkilötiedot haastattelujen ja kokousmuistioiden teksteistä. Tämä mahdollistaa datan turvallisen analysoinnin tekoälytyökaluilla (Claude, Cursor, Gemini) ilman, että osallistujien tiedot vuotavat ulkoisiin palveluihin.
 
 ## Asennus
 
@@ -15,7 +15,7 @@ Anonymisointi on paikallinen työkalu, joka poistaa henkilötiedot haastatteluje
 
 1. Avaa Terminal
 2. Siirry anonymisointi-kansioon
-3. Kirjoita: `.venv/bin/anonymize --web`
+3. Kirjoita: `.venv/bin/parturoi --web`
 4. Selain avautuu automaattisesti osoitteeseen http://127.0.0.1:7860
 
 ### Käyttöliittymässä:
@@ -31,7 +31,7 @@ Anonymisointi on paikallinen työkalu, joka poistaa henkilötiedot haastatteluje
 
 ```bash
 source .venv/bin/activate
-anonymize haastattelu.txt
+parturoi haastattelu.txt
 ```
 
 ### Hyödyllisiä valitsimia:
@@ -58,11 +58,11 @@ Jos työkalu ei tunnista jotain nimeä tai termiä automaattisesti, voit luoda t
 
 ```
 Projekti Aurora
-Reaktor
+Acme Oy
 Tarmo
 ```
 
-Käytä listaa: `anonymize haastattelu.txt --deny-list sanat.txt`
+Käytä listaa: `parturoi haastattelu.txt --deny-list sanat.txt`
 
 ## Vinkkejä
 

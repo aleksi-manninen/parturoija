@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-"""PyInstaller spec for Anonymisointi macOS standalone app."""
+"""PyInstaller spec for Parturoija macOS standalone app."""
 
 import os
 import importlib
@@ -104,7 +104,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name="Anonymisointi",
+    name="Parturoija",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -121,16 +121,16 @@ coll = COLLECT(
     strip=False,
     upx=False,
     upx_exclude=[],
-    name="Anonymisointi",
+    name="Parturoija",
 )
 
 app = BUNDLE(
     coll,
-    name="Anonymisointi.app",
+    name="Parturoija.app",
     icon="../pyinstaller/icon.icns" if os.path.exists("../pyinstaller/icon.icns") else None,
-    bundle_identifier="fi.yle.anonymisointi",
+    bundle_identifier="fi.yle.parturoija",
     info_plist={
-        "CFBundleDisplayName": "Anonymisointi",
+        "CFBundleDisplayName": "Parturoija",
         "CFBundleShortVersionString": "0.1.0",
         "NSHighResolutionCapable": True,
         "LSBackgroundOnly": False,
