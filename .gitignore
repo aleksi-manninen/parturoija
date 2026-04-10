@@ -1,4 +1,5 @@
 .venv/
+.build_venv/
 __pycache__/
 *.egg-info/
 *.pyc
@@ -8,3 +9,10 @@ build/
 *.json
 !config/default.yaml
 !package.json
+web/node_modules/
+web/dist/
+.env.local
+
+# PyInstaller build artifacts
+*.dmg
+*.spec.bak

@@ -1,4 +1,4 @@
-"""Core anonymization pipeline."""
+"""Core pseudonymization pipeline."""
 
 from __future__ import annotations
 
@@ -36,10 +36,10 @@ def anonymize(
     deny_list: list[str] | None = None,
     existing_mapping_path: str | None = None,
 ) -> tuple[str, MappingManager, list[RecognizerResult]]:
-    """Anonymize text by detecting and replacing PII.
+    """Pseudonymize text by detecting and replacing PII.
 
     Args:
-        text: Input text to anonymize.
+        text: Input text to pseudonymize.
         language: Language code ("fi" or "en").
         threshold: Minimum confidence score for entity detection.
         entities: Entity types to detect. Defaults to DEFAULT_ENTITIES.
@@ -48,7 +48,7 @@ def anonymize(
         existing_mapping_path: Path to previous mapping file for consistency.
 
     Returns:
-        Tuple of (anonymized_text, mapping_manager, detected_results).
+        Tuple of (pseudonymized_text, mapping_manager, detected_results).
     """
     if entities is None:
         entities = DEFAULT_ENTITIES
@@ -83,9 +83,9 @@ def anonymize(
     # Build mapping
     mapping = MappingManager(existing_mapping_path)
 
-    anonymized_text = _replace_entities(text, resolved, mapping)
+    pseudonymized_text = _replace_entities(text, resolved, mapping)
 
-    return anonymized_text, mapping, results
+    return pseudonymized_text, mapping, results
 
 
 def _resolve_overlaps(results: list[RecognizerResult]) -> list[RecognizerResult]:
@@ -155,11 +155,11 @@ def anonymize_file(
     mapping_path: str | Path | None = None,
     **kwargs,
 ) -> tuple[Path, Path]:
-    """Anonymize a text file and save results.
+    """Pseudonymize a text file and save results.
 
     Args:
         input_path: Path to input text file.
-        output_path: Path for anonymized output. Defaults to <input>_anonymized.txt.
+        output_path: Path for pseudonymized output. Defaults to <input>_pseudonymized.txt.
         mapping_path: Path for mapping JSON. Defaults to <input>_mapping.json.
         **kwargs: Additional arguments passed to anonymize().
 
@@ -170,7 +170,7 @@ def anonymize_file(
     text = input_path.read_text(encoding="utf-8")
 
     if output_path is None:
-        output_path = input_path.with_name(f"{input_path.stem}_anonymized.txt")
+        output_path = input_path.with_name(f"{input_path.stem}_pseudonymized.txt")
     else:
         output_path = Path(output_path)
 
@@ -179,9 +179,9 @@ def anonymize_file(
     else:
         mapping_path = Path(mapping_path)
 
-    anonymized_text, mapping, _results = anonymize(text, **kwargs)
+    pseudonymized_text, mapping, _results = anonymize(text, **kwargs)
 
-    output_path.write_text(anonymized_text, encoding="utf-8")
+    output_path.write_text(pseudonymized_text, encoding="utf-8")
     mapping.save(mapping_path)
 
     return output_path, mapping_path

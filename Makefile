@@ -1,4 +1,4 @@
-.PHONY: install dev test web clean
+.PHONY: install dev test web api frontend-install frontend-dev frontend-build build-mac clean
 
 install:
 	python3 -m venv .venv
@@ -22,5 +22,20 @@ test:
 web:
 	.venv/bin/anonymize --web
 
+api:
+	.venv/bin/anonymize --api
+
+frontend-install:
+	cd web && npm install
+
+frontend-dev:
+	cd web && npm run dev
+
+frontend-build:
+	cd web && npm run build
+
+build-mac:  ## Build standalone macOS app (DMG)
+	bash scripts/build_mac.sh
+
 clean:
-	rm -rf .venv .pytest_cache __pycache__ src/*.egg-info
+	rm -rf .venv .pytest_cache __pycache__ src/*.egg-info web/node_modules web/dist .build_venv build/pyinstaller

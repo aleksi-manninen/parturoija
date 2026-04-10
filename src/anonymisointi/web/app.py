@@ -1,7 +1,8 @@
-"""Gradio web interface for the anonymization tool."""
+"""Gradio web interface for the pseudonymization tool."""
 
 from __future__ import annotations
 
+import sys
 import tempfile
 from pathlib import Path
 
@@ -17,10 +18,10 @@ def _process(
     threshold: float,
     deny_list_file: str | None,
 ) -> tuple[str, str, str | None]:
-    """Process input text or file and return anonymized output.
+    """Process input text or file and return pseudonymized output.
 
     Returns:
-        Tuple of (anonymized_text, entity_table_markdown, mapping_file_path).
+        Tuple of (pseudonymized_text, entity_table_markdown, mapping_file_path).
     """
     # Get text from file if uploaded
     if file and not text:
@@ -42,7 +43,7 @@ def _process(
 
     lang_code = "fi" if language == "Suomi (Finnish)" else "en"
 
-    anonymized_text, mapping, _results = anonymize(
+    pseudonymized_text, mapping, _results = anonymize(
         text=text,
         language=lang_code,
         threshold=threshold,
@@ -69,7 +70,7 @@ def _process(
     mapping.save(mapping_file.name)
     mapping_file.close()
 
-    return anonymized_text, table_md, mapping_file.name
+    return pseudonymized_text, table_md, mapping_file.name
 
 
 _CUSTOM_CSS = """
@@ -170,11 +171,12 @@ def launch() -> None:
         font_mono=gr.themes.GoogleFont("Fira Mono"),
     )
 
-    with gr.Blocks(title="Anonymisointi") as app:
+    with gr.Blocks(title="Parturoija") as app:
         gr.Markdown(
-            "# Anonymisointi\n"
-            "Poista henkilötiedot tekstistä ennen LLM-analyysiä.\n"
-            "Syötä teksti tai lataa tiedosto, valitse kieli ja paina **Anonymisoi**."
+            "# Parturoija\n"
+            "Pseudonymisoi henkilötiedot tekstistä ennen analyysiä.\n"
+            "Korvaa nimet, paikat ja muut tunnisteet tunnisteilla kuten [HENKILÖ-1].\n"
+            "Syötä teksti tai lataa tiedosto, valitse kieli ja paina **Pseudonymisoi**."
         )
 
         with gr.Row(equal_height=True):
@@ -205,7 +207,7 @@ def launch() -> None:
                     label="Tunnistuskynnys",
                 )
                 submit_btn = gr.Button(
-                    "Anonymisoi", variant="primary", size="lg"
+                    "Pseudonymisoi", variant="primary", size="lg"
                 )
                 with gr.Accordion("Lisämääritykset", open=False):
                     deny_list = gr.File(
@@ -220,7 +222,7 @@ def launch() -> None:
             # Right column (40%) — Output
             with gr.Column(scale=2, min_width=200):
                 output_text = gr.Textbox(
-                    label="Anonymisoitu teksti",
+                    label="Pseudonymisoitu teksti",
                     lines=16,
                     interactive=False,
                 )
@@ -232,4 +234,10 @@ def launch() -> None:
             outputs=[output_text, entity_table, mapping_download],
         )
 
-    app.launch(server_name="127.0.0.1", share=False, theme=yle_theme, css=_CUSTOM_CSS)
+    app.launch(
+        server_name="127.0.0.1",
+        share=False,
+        theme=yle_theme,
+        css=_CUSTOM_CSS,
+        inbrowser=getattr(sys, "frozen", False),
+    )

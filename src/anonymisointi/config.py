@@ -1,4 +1,4 @@
-"""Configuration loading for the anonymization tool."""
+"""Configuration loading for the pseudonymization tool."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from anonymisointi.pipeline import DEFAULT_ENTITIES
 
 @dataclass
 class Config:
-    """Anonymization configuration."""
+    """Pseudonymization configuration."""
 
     language: str = "fi"
     threshold: float = 0.4

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import os
+import sys
+
 from presidio_analyzer import AnalyzerEngine
 from presidio_analyzer.nlp_engine import NlpEngineProvider
 
@@ -14,11 +17,32 @@ from anonymisointi.recognizers import (
 )
 
 
+def _get_frozen_model_path(model_name: str) -> str | None:
+    """Resolve a spaCy model path inside a PyInstaller bundle."""
+    if not getattr(sys, "frozen", False):
+        return None
+    base = getattr(sys, "_MEIPASS", None)
+    if base is None:
+        return None
+    model_path = os.path.join(base, model_name)
+    if os.path.isdir(model_path):
+        return model_path
+    return None
+
+
 def _best_available_model(*candidates: str) -> str:
-    """Return the first spaCy model that is installed."""
+    """Return the first spaCy model that is installed.
+
+    Supports both normal installs and PyInstaller frozen bundles.
+    """
     import spacy.util
 
     for name in candidates:
+        # Check frozen bundle first
+        frozen_path = _get_frozen_model_path(name)
+        if frozen_path:
+            return frozen_path
+        # Normal pip-installed model
         if spacy.util.is_package(name):
             return name
     return candidates[-1]
